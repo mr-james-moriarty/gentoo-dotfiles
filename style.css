@@ -1,0 +1,100 @@
+/* Gruvbox Dark Soft Palette Variables */
+@define-color base         #32302f;    /* Dark0 Soft (Background) */
+@define-color surface      #3c3836;    /* Dark1 (Surface) */
+@define-color overlay      #504945;    /* Dark2 (Overlay/Selection) */
+@define-color muted        #928374;    /* Gray (Muted text) */
+@define-color subtle       #a89984;    /* Light4 (Subtle text) */
+@define-color text         #ebdbb2;    /* Light1 (Main text) */
+@define-color love         #fb4934;    /* Bright Red */
+@define-color gold         #fabd2f;    /* Bright Yellow */
+@define-color rose         #fe8019;    /* Bright Orange */
+@define-color pine         #83a598;    /* Bright Blue */
+@define-color foam         #8ec07c;    /* Bright Aqua */
+@define-color iris         #d3869b;    /* Bright Purple */
+@define-color highlightLow #282828;    /* Dark0 */
+@define-color highlightMed #504945;    /* Dark2 */
+@define-color highlightHigh #665c54;   /* Dark3 */
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "Departure Mono", "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  min-height: 0;
+}
+
+/* Solid rectangular bar background */
+window#waybar {
+  background-color: @base;
+  color: @text;
+  border-bottom: 2px solid @highlightMed;
+}
+
+/* Modules sit flat inside the solid bar */
+#workspaces,
+#clock,
+#custom-screenshot,
+#tray,
+#pulseaudio,
+#battery {
+  background-color: transparent;
+  padding: 0 10px;
+  margin: 0;
+  border: none;
+}
+
+/* Left Side */
+#custom-launcher {
+  color: @pine;
+  font-size: 16px;
+  padding-right: 14px;
+}
+
+#workspaces button {
+  padding: 0 6px;
+  color: @subtle;
+  background: transparent;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  color: @foam;
+  background-color: @surface;
+}
+
+#workspaces button.urgent {
+  color: @love;
+}
+
+#workspaces button:hover {
+  background: @surface;
+  color: @text;
+}
+
+/* Center */
+#clock {
+  color: @iris;
+  font-weight: bold;
+}
+
+/* Right Side */
+#custom-screenshot {
+  color: @pine;
+}
+
+#pulseaudio {
+  color: @gold;
+}
+
+#battery {
+  color: @rose;
+}
+
+#battery.charging, #battery.plugged {
+  color: @foam;
+}
+
+#battery.critical:not(.charging) {
+  background-color: @love;
+  color: @base;
+}
