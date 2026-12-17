@@ -64,7 +64,7 @@
 
   "custom/screenshot": {
     "format": "󰄄",
-    "on-click": "grim -g \"$(slurp)\" - | wl-copy --type image/png",
+    "on-click": "grim -g \"$(slurp)\" - | wl-copy --type image/png"
   },
 
   "battery": {
